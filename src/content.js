@@ -100,6 +100,11 @@ export const content = {
     },
     install: {
       heading: 'ركّبها في Claude',
+      video: {
+        src: '/video/install.mp4', poster: '/video/install.jpg',
+        label: 'فيديو: ركّب المهارة في Claude',
+        note: '46 ثانية، بدون صوت. شاشات Claude فيه رسم مبسّط، وممكن يختلف شكلها عندك شوي.',
+      },
       intro: `تسويها مرة وحدة لكل مهارة، وتشتغل حتى على الخطة المجانية. تحتاج حساب في ${a(links.claude, 'Claude')}.`,
       steps: [
         ['حمّل ملف المهارة', 'خلّه مضغوط زي ما هو، لا تفك الضغط.'],
@@ -239,6 +244,11 @@ export const content = {
     },
     install: {
       heading: 'Add them to Claude',
+      video: {
+        src: '/video/install.mp4', poster: '/video/install.jpg', captions: '/video/install.en.vtt',
+        label: 'Video: add a skill to Claude',
+        note: '46 seconds, no sound, in Arabic with English captions. The Claude screens are simplified drawings, so yours may look a little different.',
+      },
       intro: `You do this once per skill, and it works on the free plan too. You need a ${a(links.claude, 'Claude')} account.`,
       steps: [
         ['Download the skill file', 'Keep it zipped. Do not extract it.'],

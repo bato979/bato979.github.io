@@ -74,9 +74,13 @@ const skills = (t) => `<section class="band" id="skills" aria-labelledby="skills
 <ul class="skill-list">${t.list.map((s) => skill(s, t)).join('\n')}</ul>
 </section>`;
 
+const video = (v) => `<figure class="video"><video controls playsinline preload="none" width="1920" height="1080" poster="${v.poster}" aria-label="${esc(v.label)}"><source src="${v.src}" type="video/mp4">${
+  v.captions ? `<track kind="captions" srclang="en" label="English" src="${v.captions}" default>` : ''}</video><figcaption>${esc(v.note)}</figcaption></figure>`;
+
 const install = (t) => `<section class="band" id="install" aria-labelledby="install-title">
 <h2 id="install-title">${esc(t.heading)}</h2>
 <p class="intro">${t.intro}</p>
+${t.video ? video(t.video) : ''}
 <ol class="steps">${t.steps.map(([title, text]) => `<li><h3>${esc(title)}</h3><p>${text}</p></li>`).join('')}</ol>
 <p class="aside">${t.note}</p>
 </section>`;
