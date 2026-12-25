@@ -3,20 +3,20 @@ WEBVTT
 00:00.300 --> 00:03.300
 Add a skill to Claude. Four steps, once per skill.
 
-00:03.700 --> 00:11.300
+00:03.767 --> 00:11.100
 1. Download the skill file. Keep it zipped, do not extract it.
 
-00:11.700 --> 00:20.300
+00:11.767 --> 00:20.100
 2. Open Settings, then Capabilities, and turn on
 Code execution and file creation.
 
-00:20.700 --> 00:31.300
+00:20.767 --> 00:31.100
 3. Open the Plugins page, choose Add, then Upload plugin,
 and pick the file.
 
-00:31.700 --> 00:41.300
-4. Start a new chat and describe what you need.
-Claude picks the right skill.
+00:31.767 --> 00:43.433
+4. Start a new chat. Type / and pick the skill from the list,
+then describe what you need in your own words.
 
-00:41.700 --> 00:46.000
+00:44.167 --> 00:48.167
 That is it, the skill is ready. Repeat the steps to add another.

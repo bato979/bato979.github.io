@@ -127,6 +127,8 @@ main p a, footer .credits a { text-decoration-color: var(--lamp); text-decoratio
 .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--surface); }
 .video figcaption { margin-top: .7rem; color: var(--mist); font-size: .9375rem; text-wrap: pretty; }
 
+.skill .video { grid-column: 1 / -1; width: 100%; margin: 0; }
+
 .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 7vw, 6rem); margin-top: 2.5rem; counter-reset: step; }
 .steps li { position: relative; padding-inline-start: 3.5rem; counter-increment: step; }
 .steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: 0; color: var(--mist); font: 600 2.25rem/1 var(--display); }

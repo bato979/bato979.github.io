@@ -55,6 +55,14 @@ const samples = {
 <ul class="tabs">${s.tabs.map((x, i) => `<li${i === s.active ? ' class="active"' : ''}>${esc(x)}</li>`).join('')}</ul></div>`,
 };
 
+const video = (v) => `<figure class="video"><video controls playsinline preload="none" width="1920" height="1080" poster="${v.poster}" aria-label="${esc(v.label)}"><source src="${v.src}" type="video/mp4">${
+  v.captions ? `<track kind="captions" srclang="en" label="English" src="${v.captions}" default>` : ''}</video><figcaption>${esc(v.note)}</figcaption></figure>`;
+
+const skillVideo = (s, v) => video({
+  src: `/video/${s.id}.mp4`, poster: `/video/${s.id}.jpg`, captions: v.captions && `/video/${s.id}.en.vtt`,
+  label: `${v.label} ${s.name}`, note: s.video + v.note,
+});
+
 const skill = (s, t) => `<li class="skill" id="${s.id}">
 <div class="skill-text">
 <h3>${esc(s.name)}</h3>
@@ -66,6 +74,7 @@ const skill = (s, t) => `<li class="skill" id="${s.id}">
 <a class="button download" href="${esc(download(s))}" aria-label="${esc(`${t.download}: ${s.name}`)}">${esc(t.download)}</a>
 </div>
 <figure class="sample"><figcaption>${esc(t.sampleLabel)}</figcaption>${samples[s.sample.kind](s.sample)}</figure>
+${s.video ? skillVideo(s, t.video) : ''}
 </li>`;
 
 const skills = (t) => `<section class="band" id="skills" aria-labelledby="skills-title">
@@ -73,9 +82,6 @@ const skills = (t) => `<section class="band" id="skills" aria-labelledby="skills
 <p class="intro">${esc(t.intro)}</p>
 <ul class="skill-list">${t.list.map((s) => skill(s, t)).join('\n')}</ul>
 </section>`;
-
-const video = (v) => `<figure class="video"><video controls playsinline preload="none" width="1920" height="1080" poster="${v.poster}" aria-label="${esc(v.label)}"><source src="${v.src}" type="video/mp4">${
-  v.captions ? `<track kind="captions" srclang="en" label="English" src="${v.captions}" default>` : ''}</video><figcaption>${esc(v.note)}</figcaption></figure>`;
 
 const install = (t) => `<section class="band" id="install" aria-labelledby="install-title">
 <h2 id="install-title">${esc(t.heading)}</h2>

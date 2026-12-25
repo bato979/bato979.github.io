@@ -1,5 +1,6 @@
 // كل نصوص الموقع هنا. لإضافة مهارة جديدة: أضف عنصرًا في skills بالعربي وآخر بالإنجليزي.
-// الحقول: id (اسم ملف التحميل)، name، instead، gives، prompt، sample. واختياري: file إذا كان الملف في مكان آخر.
+// الحقول: id (اسم ملف التحميل)، name، instead، gives، prompt، sample. واختياري: file إذا كان الملف في مكان آخر،
+// و video (مدته) إذا كان له فيديو في public/video باسم id.
 export const siteUrl = 'https://bato979.github.io/';
 export const repo = 'https://github.com/bato979/student-campaign-skills';
 export const contact = 'https://x.com/BATO489082';
@@ -50,9 +51,11 @@ export const content = {
       copy: 'انسخ', copied: 'تم النسخ', copyFailed: 'انسخها يدويًا',
       download: 'حمّل المهارة',
       sampleLabel: 'مثال على الناتج',
+      video: { label: 'فيديو: كيف تستخدم', note: '، بدون صوت. الشاشات رسم مبسّط، والأسماء للتوضيح.' },
       list: [
         {
           id: 'committee-form',
+          video: 'دقيقتين وثلث تقريبًا',
           name: 'فورم التقديم على اللجان',
           instead: 'بدل ما تكتب الأسئلة وتبني الفورم سؤال سؤال.',
           gives: 'تعطيه اسم الحملة ولجانها، ويجهّز لك فورم Google كامل: البيانات، وأربع رغبات للجان، وأسئلة تظهر للمتقدمين على القيادة فقط، وشيت يجمع الردود.',
@@ -66,6 +69,7 @@ export const content = {
         },
         {
           id: 'speaker-form',
+          video: 'دقيقتين وثلث تقريبًا',
           name: 'فورم المتحدثين والمنظمين',
           instead: 'بدل ما تسأل كل واحد في القروب متى يقدر وفين يبغى يكون.',
           gives: 'فورم يسجّل فيه كل شخص الشفت اللي يناسبه، ودوره متحدث أو منظم، والأركان اللي يفضّلها. ردوده جاهزة لمهارة توزيع الشفتات.',
@@ -77,6 +81,7 @@ export const content = {
         },
         {
           id: 'custom-form',
+          video: 'دقيقتين وثلث تقريبًا',
           name: 'أي فورم ثاني تحتاجه',
           instead: 'بدل ما تبدأ من صفحة فاضية كل مرة.',
           gives: 'حضور فعالية، ورشة، مسابقة، أو استبيان. يسألك عن الغرض، ويقترح لك الأسئلة المناسبة، ويكتب العنوان والوصف ورسالة التأكيد.',
@@ -88,6 +93,7 @@ export const content = {
         },
         {
           id: 'campaign-shifts',
+          video: 'دقيقة تقريبًا',
           name: 'توزيع الفريق على الشفتات',
           instead: 'بدل ما توزّع عشرات الأسماء بيدك وتكتشف إن واحد انكتب مرتين.',
           gives: 'ترفق له شيت الردود، ويوزّع الناس على الشفتات والأركان حسب رغباتهم وأولوياتك. يطلع لك ملف Excel فيه باك اب، وصفحة تحضير لكل ليدر، ورقم كل شخص يفتح محادثته في واتساب.',
@@ -103,14 +109,14 @@ export const content = {
       video: {
         src: '/video/install.mp4', poster: '/video/install.jpg',
         label: 'فيديو: ركّب المهارة في Claude',
-        note: '46 ثانية، بدون صوت. شاشات Claude فيه رسم مبسّط، وممكن يختلف شكلها عندك شوي.',
+        note: '48 ثانية، بدون صوت. شاشات Claude فيه رسم مبسّط، وممكن يختلف شكلها عندك شوي.',
       },
       intro: `تسويها مرة وحدة لكل مهارة، وتشتغل حتى على الخطة المجانية. تحتاج حساب في ${a(links.claude, 'Claude')}.`,
       steps: [
         ['حمّل ملف المهارة', 'خلّه مضغوط زي ما هو، لا تفك الضغط.'],
         ['فعّل تشغيل الملفات', `في Claude افتح ${ui('Settings')} ثم ${ui('Capabilities')}، وفعّل ${ui('Code execution and file creation')}. ممكن تلقاه باسم ${ui('Create and edit files')}.`],
         ['ارفع الملف', `افتح ${a(links.plugins, 'صفحة الإضافات في Claude')}، واضغط ${ui('Add')} ثم ${ui('Upload plugin')}، واختر الملف.`],
-        ['ابدأ محادثة جديدة', 'اكتب طلبك بكلامك العادي، وهو يعرف أي مهارة يستخدم.'],
+        ['ابدأ محادثة جديدة', `اكتب ${ui('/')} واختر المهارة من القائمة، وبعدها اكتب طلبك بكلامك العادي.`],
       ],
       note: `إذا كان عندك ${ui('Customize')} في القائمة الجانبية: افتح ${ui('Skills')}، ثم ${ui('+')}، ثم ${ui('Create skill')}، ثم ${ui('Upload a skill')}. وإذا تغيّر شكل الصفحة، ارجع إلى ${a(links.official, 'شرح Claude الرسمي')}.`,
     },
@@ -190,9 +196,11 @@ export const content = {
       copy: 'Copy', copied: 'Copied', copyFailed: 'Copy it by hand',
       download: 'Download skill',
       sampleLabel: 'Sample result, translated',
+      video: { label: 'Video: how to use', note: ', no sound, in Arabic with English captions. The screens are simplified drawings, and the names are made up.', captions: true },
       list: [
         {
           id: 'committee-form',
+          video: 'About 2 minutes 20 seconds',
           name: 'Committee application form',
           instead: 'Instead of writing and building the form one question at a time.',
           gives: 'Give it your campaign name and committees. It prepares a full Google Form: applicant details, four ranked committee choices, questions only aspiring leaders see, and a sheet that collects the responses.',
@@ -207,6 +215,7 @@ export const content = {
         },
         {
           id: 'speaker-form',
+          video: 'About 2 minutes 20 seconds',
           name: 'Speaker and organizer form',
           instead: 'Instead of asking everyone in the group chat when and where they can help.',
           gives: 'Each person picks the shift that suits them, a speaker or organizer role, and the corners they prefer. The responses are ready for the shift planning skill.',
@@ -219,6 +228,7 @@ export const content = {
         },
         {
           id: 'custom-form',
+          video: 'About 2 minutes 20 seconds',
           name: 'Any other form you need',
           instead: 'Instead of starting from a blank page every time.',
           gives: 'Event attendance, a workshop, a competition or a survey. It asks what the form is for, suggests suitable questions, and writes the title, description and confirmation message.',
@@ -231,6 +241,7 @@ export const content = {
         },
         {
           id: 'campaign-shifts',
+          video: 'About a minute',
           name: 'Team shift planner',
           instead: 'Instead of placing dozens of names by hand, then finding someone listed twice.',
           gives: 'Attach the response sheet and it assigns people to shifts and corners by their choices and your priorities. You get an Excel file with backups, an attendance page for each leader, and phone numbers that open a WhatsApp chat.',
@@ -247,14 +258,14 @@ export const content = {
       video: {
         src: '/video/install.mp4', poster: '/video/install.jpg', captions: '/video/install.en.vtt',
         label: 'Video: add a skill to Claude',
-        note: '46 seconds, no sound, in Arabic with English captions. The Claude screens are simplified drawings, so yours may look a little different.',
+        note: '48 seconds, no sound, in Arabic with English captions. The Claude screens are simplified drawings, so yours may look a little different.',
       },
       intro: `You do this once per skill, and it works on the free plan too. You need a ${a(links.claude, 'Claude')} account.`,
       steps: [
         ['Download the skill file', 'Keep it zipped. Do not extract it.'],
         ['Turn on file creation', 'In Claude, open <b>Settings</b>, then <b>Capabilities</b>, and turn on <b>Code execution and file creation</b>. It may be called <b>Create and edit files</b>.'],
         ['Upload the file', `Open the ${a(links.plugins, 'plugins page in Claude')}, choose <b>Add</b>, then <b>Upload plugin</b>, and pick the file.`],
-        ['Start a new chat', 'Describe what you need in your own words. Claude picks the right skill.'],
+        ['Start a new chat', 'Type <b>/</b> and pick the skill from the list, then describe what you need in your own words.'],
       ],
       note: `If you see <b>Customize</b> in the sidebar: open <b>Skills</b>, then <b>+</b>, <b>Create skill</b>, and <b>Upload a skill</b>. If the page looks different, check ${a(links.official, 'Claude’s official guide')}.`,
     },

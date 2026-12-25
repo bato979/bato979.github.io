@@ -1,0 +1,84 @@
+WEBVTT
+
+00:00.300 --> 00:03.300
+Speaker and organizer form.
+Everyone picks their shift, role and corner.
+
+00:03.767 --> 00:10.367
+1. Type / and pick the skill from the list, then write
+your request: “I want a sign-up form for speakers and organizers.”
+
+00:10.500 --> 00:17.100
+Claude asks for the shift times and who you need.
+
+00:17.767 --> 00:22.533
+2. Set the speaker corners and the organizer tasks.
+
+00:22.667 --> 00:27.433
+If you have scientific content, share its link
+and Claude puts it inside the form.
+
+00:28.100 --> 00:33.700
+3. Send your logo and brand color.
+
+00:33.833 --> 00:39.433
+Claude makes the header image that sits on top
+of the form, and gives you the theme color.
+
+00:40.100 --> 00:45.367
+4. Review the questions. Do not reword the participation choices,
+because the shift planner skill reads them as they are.
+
+00:45.500 --> 00:50.767
+Once you approve, you get the code file. Download it.
+
+00:51.433 --> 00:56.533
+5. Use a computer, not a phone. Open the file,
+then press Ctrl + A to select all of it.
+
+00:56.667 --> 01:01.767
+Press Ctrl + C to copy it.
+
+01:02.433 --> 01:08.533
+6. Open script.google.com and choose New project.
+
+01:08.667 --> 01:14.767
+Clear what is there: Ctrl + A, then paste with Ctrl + V.
+Do not forget to save with Ctrl + S.
+
+01:15.433 --> 01:20.867
+7. Select buildForm and click Run once.
+Every run creates a new form.
+
+01:21.000 --> 01:26.433
+Then click Review permissions and choose your account.
+
+01:27.100 --> 01:33.033
+8. This warning is expected, because your project is new.
+Click Advanced, then Go to Untitled project.
+
+01:33.167 --> 01:39.100
+Tick the boxes if they appear, then Continue.
+Only do this with code your own skill gave you.
+
+01:39.767 --> 01:48.100
+9. The log shows three links: the form to share, the edit link,
+and the response sheet. Copy the edit link and open it.
+
+01:48.767 --> 01:55.533
+10. The code cannot add the header image, so add it yourself:
+click the palette icon, then Choose image, then Upload.
+
+01:55.667 --> 02:02.433
+Pick the image Claude made, then set the theme color.
+
+02:03.100 --> 02:10.133
+11. Everyone ranks their choices:
+speaker or organizer, and which shift.
+
+02:10.267 --> 02:17.300
+Speakers also rank the corners they prefer.
+
+02:18.033 --> 02:22.033
+Sign-up finished? Download the response sheet
+and assign people with the shift planner skill.
