@@ -8,7 +8,7 @@
 - التشغيل على جهازك: `npm install` ثم `npm run dev`.
 - أي تعديل يوصل لفرع `main` ينتشر تلقائيًا.
 
-ملفات المهارات نفسها في [student-campaign-skills](https://github.com/bato979/student-campaign-skills).
+ملفات المهارات نفسها في [student-campaign-skills](https://github.com/bato979/student-campaign-skills)، ومهارة الفيديو في [teaching-video](https://github.com/bato979/teaching-video).
 
 خلفية الضوء من [Paper Shaders](https://github.com/paper-design/shaders) (رخصة Apache 2.0).
 

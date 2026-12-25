@@ -1,4 +1,4 @@
-import { contact, content, download, repo, siteUrl } from './content.js';
+import { contact, content, download, profile, siteUrl } from './content.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -53,14 +53,17 @@ const samples = {
 <table><thead><tr>${s.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
 <tbody>${s.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <ul class="tabs">${s.tabs.map((x, i) => `<li${i === s.active ? ' class="active"' : ''}>${esc(x)}</li>`).join('')}</ul></div>`,
+  lesson: (s) => `<div class="paper lesson"><p class="paper-title">${esc(s.title)}</p>
+<img class="shot" src="${s.shot[0]}" alt="${esc(s.shot[1])}" width="1120" height="630" loading="lazy">
+<div class="extras"><img src="${s.page[0]}" alt="${esc(s.page[1])}" width="560" height="792" loading="lazy"><ul>${s.parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`,
 };
 
 const video = (v) => `<figure class="video"><video controls playsinline preload="none" width="1920" height="1080" poster="${v.poster}" aria-label="${esc(v.label)}"><source src="${v.src}" type="video/mp4">${
-  v.captions ? `<track kind="captions" srclang="en" label="English" src="${v.captions}" default>` : ''}</video><figcaption>${esc(v.note)}</figcaption></figure>`;
+  v.captions ? `<track kind="captions" srclang="${v.captionsLang ?? 'en'}" label="${esc(v.captionsLabel ?? 'English')}" src="${v.captions}" default>` : ''}</video><figcaption>${esc(v.note)}</figcaption></figure>`;
 
 const skillVideo = (s, v) => video({
   src: `/video/${s.id}.mp4`, poster: `/video/${s.id}.jpg`, captions: v.captions && `/video/${s.id}.en.vtt`,
-  label: `${v.label} ${s.name}`, note: s.video + v.note,
+  label: `${v.label} ${s.name}`, note: s.video + v.note, ...s.film,
 });
 
 const skill = (s, t) => `<li class="skill" id="${s.id}">
@@ -68,13 +71,13 @@ const skill = (s, t) => `<li class="skill" id="${s.id}">
 <h3>${esc(s.name)}</h3>
 <p class="instead">${esc(s.instead)}</p>
 <p>${esc(s.gives)}</p>
-<div class="ask"><span class="ask-label">${esc(t.askLabel)}</span> <q lang="ar" dir="rtl">${esc(s.prompt)}</q>
+<div class="ask"><span class="ask-label">${esc(t.askLabel)}</span> <q ${s.promptLang === 'en' ? 'lang="en" dir="ltr"' : 'lang="ar" dir="rtl"'}>${esc(s.prompt)}</q>
 <button type="button" class="copy" data-copy="${esc(s.prompt)}" data-copied="${esc(t.copied)}" data-failed="${esc(t.copyFailed)}" hidden><span aria-live="polite">${esc(t.copy)}</span></button>${
   s.promptMeaning ? `<span class="meaning">${esc(s.promptMeaning)}</span>` : ''}</div>
 <a class="button download" href="${esc(download(s))}" aria-label="${esc(`${t.download}: ${s.name}`)}">${esc(t.download)}</a>
 </div>
-<figure class="sample"><figcaption>${esc(t.sampleLabel)}</figcaption>${samples[s.sample.kind](s.sample)}</figure>
-${s.video ? skillVideo(s, t.video) : ''}
+<figure class="sample"><figcaption>${esc(s.sampleLabel ?? t.sampleLabel)}</figcaption>${samples[s.sample.kind](s.sample)}</figure>
+${s.video || s.film ? skillVideo(s, t.video) : ''}
 </li>`;
 
 const skills = (t) => `<section class="band" id="skills" aria-labelledby="skills-title">
@@ -107,7 +110,7 @@ const faq = (t) => `<section class="band" id="faq" aria-labelledby="faq-title">
 
 const footer = (t) => `<footer>
 <div class="invite"><h2>${esc(t.heading)}</h2><p>${esc(t.text)}</p><a class="button secondary" href="${contact}">${esc(t.contact)}</a></div>
-<div class="credits"><p>${esc(t.by)}</p><p><a href="${repo}">${esc(t.source)}</a> <a href="https://creativecommons.org/licenses/by-nc/4.0/">${esc(t.license)}</a></p><p>${esc(t.legal)}</p></div>
+<div class="credits"><p>${esc(t.by)}</p><p><a href="${profile}">${esc(t.source)}</a> <a href="https://creativecommons.org/licenses/by-nc/4.0/">${esc(t.license)}</a></p><p>${esc(t.legal)}</p></div>
 </footer>`;
 
 const body = (t) => `<a class="skip" href="#main">${esc(t.skip)}</a>

@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00.322 --> 00:01.561
+You have a lecture to learn.
+
+00:02.108 --> 00:03.290
+Sixty slides of it.
+
+00:03.806 --> 00:05.706
+What if you could press play instead,
+
+00:05.706 --> 00:07.083
+and someone explained it to you?
+
+00:08.278 --> 00:10.114
+The drawings move while the voice talks.
+
+00:10.623 --> 00:12.319
+It stops, and asks you questions.
+
+00:12.823 --> 00:15.211
+And at the end, you get a short summary to keep.
+
+00:16.444 --> 00:17.636
+This is Teaching Video.
+
+00:18.140 --> 00:20.707
+A free skill for Claude and ChatGPT.
+
+00:21.212 --> 00:24.588
+A skill is a small folder that teaches the app a new job.
+
+00:25.111 --> 00:25.956
+You add it once.
+
+00:26.462 --> 00:27.734
+There are only three steps.
+
+00:28.267 --> 00:28.975
+Download it.
+
+00:29.535 --> 00:29.980
+Add it.
+
+00:30.490 --> 00:31.553
+And ask for a video.
+
+00:32.750 --> 00:34.261
+Open this page on GitHub.
+
+00:34.733 --> 00:36.213
+The address is on your screen.
+
+00:36.702 --> 00:39.965
+Go to the download line, and press teaching video dot zip.
+
+00:40.523 --> 00:42.221
+Save the file, and keep it zipped.
+
+00:42.751 --> 00:43.682
+Don't unpack it.
+
+00:44.169 --> 00:46.045
+The same file works for both apps.
+
+00:47.268 --> 00:48.702
+If you use Claude, start here.
+
+00:49.194 --> 00:51.316
+Open Settings, then Capabilities.
+
+00:51.827 --> 00:54.465
+Turn on code execution and file creation.
+
+00:54.970 --> 00:57.966
+And turn on network egress, so it can fetch the voice.
+
+00:58.461 --> 01:00.098
+Your screen may use other names.
+
+01:00.613 --> 01:02.888
+Look for, create and edit files,
+
+01:02.888 --> 01:05.131
+and, use the internet while making files.
+
+01:06.349 --> 01:09.057
+Now go to claude.ai/plugins.
+
+01:09.557 --> 01:10.218
+Press Add.
+
+01:10.765 --> 01:12.001
+Then, Upload plugin.
+
+01:12.522 --> 01:13.691
+And choose the zip file.
+
+01:14.233 --> 01:14.811
+That's it.
+
+01:15.311 --> 01:16.843
+You never have to do this again.
+
+01:17.343 --> 01:19.518
+You can add it on the free plan too,
+
+01:19.518 --> 01:21.447
+but a long video may reach its limit.
+
+01:22.664 --> 01:25.309
+If you use ChatGPT, do this instead.
+
+01:25.811 --> 01:30.209
+In a web browser, go to chatgpt.com/plugins.
+
+01:30.730 --> 01:33.276
+Choose, Add ZIP file, and pick the same file.
+
+01:33.813 --> 01:36.138
+Then, in a new chat, type the at sign,
+
+01:36.138 --> 01:37.355
+and choose Teaching Video.
+
+01:38.567 --> 01:39.504
+Two things to know.
+
+01:39.981 --> 01:42.079
+The upload button depends on your plan.
+
+01:42.597 --> 01:45.380
+At work or school, an admin may have to allow it.
+
+01:45.888 --> 01:48.154
+And this skill was built and tested in Claude.
+
+01:48.642 --> 01:51.057
+We haven't tested it in ChatGPT yet.
+
+01:51.589 --> 01:54.714
+So if you try it, tell us on the GitHub page how it went.
+
+01:55.972 --> 01:56.981
+Now the fun part.
+
+01:57.476 --> 01:59.323
+Open a new chat, and just ask.
+
+01:59.840 --> 02:01.010
+You can name a topic.
+
+02:01.519 --> 02:03.369
+Make me a five minute video that
+
+02:03.369 --> 02:04.924
+explains how vaccines work.
+
+02:05.424 --> 02:07.899
+Or attach your lecture, and say, turn this into
+
+02:07.899 --> 02:10.513
+a video under fifteen minutes, for my exam.
+
+02:11.753 --> 02:13.388
+Three things make the video better.
+
+02:13.950 --> 02:15.152
+Say how long it should be.
+
+02:15.710 --> 02:16.568
+Say who it's for.
+
+02:17.080 --> 02:18.331
+And attach your own files.
+
+02:18.824 --> 02:21.695
+The skill checks the video against them, point by point.
+
+02:22.921 --> 02:23.971
+Then, give it time.
+
+02:24.481 --> 02:25.924
+A long lecture takes a while.
+
+02:26.428 --> 02:28.416
+And when it's done, you can still change it.
+
+02:28.911 --> 02:30.668
+Just say, that word sounds wrong.
+
+02:31.161 --> 02:32.749
+Only that part is made again.
+
+02:33.994 --> 02:34.838
+One last thing.
+
+02:35.364 --> 02:36.516
+It can make mistakes.
+
+02:37.053 --> 02:38.603
+So check the important facts with
+
+02:38.603 --> 02:40.172
+your teacher, or your book.
+
+02:41.459 --> 02:42.466
+So, that's all of it.
+
+02:43.008 --> 02:43.875
+Download the zip.
+
+02:44.399 --> 02:45.825
+Add it on the plugins page.
+
+02:46.336 --> 02:47.398
+And ask for a video.
+
+02:47.901 --> 02:49.255
+What do you want to learn first?

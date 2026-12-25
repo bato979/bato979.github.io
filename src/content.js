@@ -1,8 +1,9 @@
 // كل نصوص الموقع هنا. لإضافة مهارة جديدة: أضف عنصرًا في skills بالعربي وآخر بالإنجليزي.
 // الحقول: id (اسم ملف التحميل)، name، instead، gives، prompt، sample. واختياري: file إذا كان الملف في مكان آخر،
-// و video (مدته) إذا كان له فيديو في public/video باسم id.
+// و video (مدته) إذا كان له فيديو في public/video باسم id، أو film إذا كان للفيديو غلاف أو ترجمة أو وصف خاص فيه.
 export const siteUrl = 'https://bato979.github.io/';
 export const repo = 'https://github.com/bato979/student-campaign-skills';
+export const profile = 'https://github.com/bato979?tab=repositories';
 export const contact = 'https://x.com/BATO489082';
 export const download = (skill) => skill.file ?? `${repo}/releases/latest/download/${skill.id}.zip`;
 
@@ -20,7 +21,7 @@ const ui = (text) => `<b dir="ltr" lang="en">${text}</b>`;
 export const content = {
   ar: {
     title: 'مهارات جاهزة لـ Claude تختصر وقتك',
-    description: 'مهارات مجانية لـ Claude تسوي عنك الشغل المتكرر: فورمات جاهزة، وتوزيع الفريق على الشفتات، والمزيد ينضاف.',
+    description: 'مهارات مجانية لـ Claude تسوي عنك الشغل المتكرر: فورمات جاهزة، وتوزيع الفريق على الشفتات، وفيديو يشرح محاضرتك، والمزيد ينضاف.',
     skip: 'انتقل للمحتوى',
     navLabel: 'أقسام الموقع',
     nav: [['skills', 'المهارات'], ['install', 'التركيب'], ['faq', 'الأسئلة']],
@@ -46,7 +47,7 @@ export const content = {
     },
     skills: {
       heading: 'اختر اللي يفيدك',
-      intro: 'المهارة (Skill) ملف تضيفه إلى Claude، فيعرف كيف يسوي شغلة معيّنة من أولها لآخرها. البداية بأربع مهارات للحملات والفعاليات الطلابية، وكل مهارة جديدة أصممها تنضاف هنا.',
+      intro: 'المهارة (Skill) ملف تضيفه إلى Claude، فيعرف كيف يسوي شغلة معيّنة من أولها لآخرها. عندك هنا أربع مهارات للحملات والفعاليات الطلابية، ومهارة تحوّل محاضرتك إلى فيديو، وكل مهارة جديدة أصممها تنضاف هنا.',
       askLabel: 'اكتب له:',
       copy: 'انسخ', copied: 'تم النسخ', copyFailed: 'انسخها يدويًا',
       download: 'حمّل المهارة',
@@ -102,6 +103,24 @@ export const content = {
             rows: [['ركن التوعية', 'سارة', 'حضر'], ['ركن التوعية', 'خالد', 'حضر'], ['ركن الأسئلة', 'نورة', 'اعتذر'], ['باك اب', 'شهد', 'ما حضر']],
             tabs: ['الملخص', 'التوزيع', 'ليدر المتحدثين', 'ليدر المنظمين', 'ترتيب الأولوية'], active: 2 },
         },
+        {
+          id: 'teaching-video',
+          file: 'https://github.com/bato979/teaching-video/releases/latest/download/teaching-video.zip',
+          name: 'فيديو يشرح محاضرتك',
+          instead: 'بدل ما تقرأ 60 شريحة ليلة الاختبار.',
+          gives: 'ترفق له محاضرتك أو تكتب الموضوع، ويطلع لك فيديو HD برسوم متحركة وصوت طبيعي، وفيه أسئلة تختبر فهمك وطرق حفظ. ومعه ملخص PDF يراجعه نقطة نقطة مع ملفك. ممكن يغلط، فراجع المعلومات المهمة مع مصدرك.',
+          prompt: 'حوّل هذي المحاضرة إلى فيديو أقل من 15 دقيقة، عندي اختبار',
+          sampleLabel: 'مثال على الناتج، من درس بالإنجليزي',
+          sample: { kind: 'lesson', title: 'كيف تبقى الطائرة في الجو',
+            shot: ['/sample/lesson.jpg', 'لقطة من الفيديو: جناح طائرة وخطوط الهواء تنحني حوله وتنزل خلفه'],
+            page: ['/sample/summary.jpg', 'الصفحة الأولى من ملخص PDF'],
+            parts: ['فيديو 1080p بصوت وترجمة', 'ملخص PDF من صفحتين إلى ثلاث', 'أسئلة في نهاية الدرس'] },
+          film: {
+            poster: '/video/teaching-video.ar.jpg', captions: '/video/teaching-video.ar.vtt', captionsLang: 'ar', captionsLabel: 'العربية',
+            label: 'فيديو: كيف تحمّل مهارة فيديو الشرح وتستخدمها',
+            note: '3 دقائق تقريبًا، بصوت إنجليزي وترجمة عربية. يشرح التركيب في Claude وChatGPT، لكن المهارة ما جُرّبت داخل ChatGPT إلى الآن. الشاشات رسم مبسّط.',
+          },
+        },
       ],
     },
     install: {
@@ -114,7 +133,7 @@ export const content = {
       intro: `تسويها مرة وحدة لكل مهارة، وتشتغل حتى على الخطة المجانية. تحتاج حساب في ${a(links.claude, 'Claude')}.`,
       steps: [
         ['حمّل ملف المهارة', 'خلّه مضغوط زي ما هو، لا تفك الضغط.'],
-        ['فعّل تشغيل الملفات', `في Claude افتح ${ui('Settings')} ثم ${ui('Capabilities')}، وفعّل ${ui('Code execution and file creation')}. ممكن تلقاه باسم ${ui('Create and edit files')}.`],
+        ['فعّل تشغيل الملفات', `في Claude افتح ${ui('Settings')} ثم ${ui('Capabilities')}، وفعّل ${ui('Code execution and file creation')}. ممكن تلقاه باسم ${ui('Create and edit files')}. مهارة الفيديو تحتاج كمان ${ui('Allow network egress')}، وممكن تلقاه باسم ${ui('Use the internet while making files')}.`],
         ['ارفع الملف', `افتح ${a(links.plugins, 'صفحة الإضافات في Claude')}، واضغط ${ui('Add')} ثم ${ui('Upload plugin')}، واختر الملف.`],
         ['ابدأ محادثة جديدة', `اكتب ${ui('/')} واختر المهارة من القائمة، وبعدها اكتب طلبك بكلامك العادي.`],
       ],
@@ -122,7 +141,7 @@ export const content = {
     },
     use: {
       heading: 'وش يصير بعد ما تكتب له',
-      intro: 'يسألك أول، وبعدها يشتغل. ما يبدأ قبل ما توافق على الأسئلة والنصوص.',
+      intro: 'في مهارات الحملات يسألك أول، وما يبدأ قبل ما توافق على الأسئلة والنصوص. مهارة الفيديو تبدأ على طول، وتاخذ وقت إذا كانت المحاضرة طويلة.',
       chatLabel: 'محادثة توضيحية',
       you: 'أنت', claude: 'Claude',
       chat: [
@@ -132,7 +151,7 @@ export const content = {
         ['claude', 'تمام. هذي اللجان العشر المعتادة، تعتمدها كلها أو تختار منها؟'],
       ],
       codeHeading: 'تشغيل كود الفورم',
-      codeIntro: 'مهارات الفورم تعطيك ملف كود، وأنت تشغّله في حسابك. مهارة توزيع الشفتات ما تحتاج هذي الخطوات، تعطيك ملف Excel على طول.',
+      codeIntro: 'مهارات الفورم تعطيك ملف كود، وأنت تشغّله في حسابك. مهارة الشفتات ومهارة الفيديو ما تحتاج هذي الخطوات، تعطيك الملفات على طول.',
       steps: [
         `حمّل ملف ${ui('form-code.txt')} على الكمبيوتر، وافتحه، وانسخ كل اللي فيه.`,
         `افتح ${a(links.script, 'script.google.com')} واضغط ${ui('New project')}.`,
@@ -145,7 +164,7 @@ export const content = {
     faq: {
       heading: 'أسئلة تتكرر',
       list: [
-        ['هل هي مجانية؟', 'إيه، كل المهارات مجانية وتشتغل على الخطة المجانية من Claude. خطة Claude المجانية لها حد استخدام، فممكن يطلب منك تنتظر شوي إذا طوّلت.'],
+        ['هل هي مجانية؟', 'إيه، كل المهارات مجانية وتشتغل على الخطة المجانية من Claude. خطة Claude المجانية لها حد استخدام، فممكن يطلب منك تنتظر شوي إذا طوّلت، خصوصًا مع فيديو طويل.'],
         ['لازم أكون طالب طب؟', 'لا. المهارات تسألك عن تفاصيلك وتبني عليها، فتنفع لأي كلية أو فريق أو فعالية.'],
         ['Google يطلب مني إذن، وش أسوي؟', 'الكود يشتغل داخل حسابك أنت، ويحتاج إذن عشان ينشئ الفورم والشيت، ويقرأ من Drive الصور اللي تطلب إضافتها. ممكن يطلع لك تنبيه أن التطبيق غير موثّق، لأنه كود جديد في حسابك. وافق إذا كان الكود من محادثتك أنت مع Claude، ولا تشغّل كود وصلك من شخص ما تعرفه.'],
         ['وين تروح بيانات المسجلين؟', 'تنحفظ في شيت داخل حسابك في Google، وما يوصلني منها شي. إذا رفعت الشيت إلى Claude عشان يوزّع الأسماء، يعالجه Claude حسب إعدادات الخصوصية في حسابك. لا ترفعه في مكان عام.'],
@@ -165,7 +184,7 @@ export const content = {
   },
   en: {
     title: 'Ready-made skills for Claude that save you time',
-    description: 'Free skills for Claude that handle repetitive work: ready forms, team shift plans, and more to come.',
+    description: 'Free skills for Claude that handle repetitive work: ready forms, team shift plans, a video that teaches your lecture, and more to come.',
     skip: 'Skip to content',
     navLabel: 'Site sections',
     nav: [['skills', 'Skills'], ['install', 'Install'], ['faq', 'FAQ']],
@@ -191,7 +210,7 @@ export const content = {
     },
     skills: {
       heading: 'Pick the one you need',
-      intro: 'A skill is a file you add to Claude so it knows how to do one job from start to finish. The first four are for student campaigns and events, and every new skill I design will be added here. They ask questions and write in Arabic.',
+      intro: 'A skill is a file you add to Claude so it knows how to do one job from start to finish. Four are for student campaigns and events, and they ask questions and write in Arabic. One turns your lecture into a video, in English, Arabic and other languages. Every new skill I design will be added here.',
       askLabel: 'Tell it:',
       copy: 'Copy', copied: 'Copied', copyFailed: 'Copy it by hand',
       download: 'Download skill',
@@ -251,6 +270,25 @@ export const content = {
             rows: [['Awareness', 'Sarah', 'Present'], ['Awareness', 'Khalid', 'Present'], ['Questions', 'Noura', 'Apologized'], ['Backup', 'Shahad', 'Absent']],
             tabs: ['Summary', 'Schedule', 'Speaker leader', 'Organizer leader', 'Priority'], active: 2 },
         },
+        {
+          id: 'teaching-video',
+          file: 'https://github.com/bato979/teaching-video/releases/latest/download/teaching-video.zip',
+          name: 'A video that teaches your lecture',
+          instead: 'Instead of reading 60 slides the night before an exam.',
+          gives: 'Attach your lecture or name a topic. You get an HD video with moving drawings and a natural voice, questions that test you, and memory tricks, plus a summary PDF checked point by point against your file. It can make mistakes, so check the important facts with your source.',
+          prompt: 'Turn this lecture into a video under 15 minutes, for my exam',
+          promptLang: 'en',
+          sampleLabel: 'Sample result',
+          sample: { kind: 'lesson', title: 'How planes stay up',
+            shot: ['/sample/lesson.jpg', 'A frame from the video: air lines bend around a wing and leave downward'],
+            page: ['/sample/summary.jpg', 'First page of the summary PDF'],
+            parts: ['1080p video with voice and captions', 'Summary PDF, 2 to 3 pages', 'Questions at the end of the lesson'] },
+          film: {
+            poster: '/video/teaching-video.en.jpg', captions: '/video/teaching-video.en.vtt',
+            label: 'Video: how to get and use the teaching video skill',
+            note: 'About 3 minutes, in English with captions. It covers both Claude and ChatGPT, but the skill has not been tested inside ChatGPT yet. The screens are simplified drawings.',
+          },
+        },
       ],
     },
     install: {
@@ -263,7 +301,7 @@ export const content = {
       intro: `You do this once per skill, and it works on the free plan too. You need a ${a(links.claude, 'Claude')} account.`,
       steps: [
         ['Download the skill file', 'Keep it zipped. Do not extract it.'],
-        ['Turn on file creation', 'In Claude, open <b>Settings</b>, then <b>Capabilities</b>, and turn on <b>Code execution and file creation</b>. It may be called <b>Create and edit files</b>.'],
+        ['Turn on file creation', 'In Claude, open <b>Settings</b>, then <b>Capabilities</b>, and turn on <b>Code execution and file creation</b>. It may be called <b>Create and edit files</b>. The video skill also needs <b>Allow network egress</b>, which may be called <b>Use the internet while making files</b>.'],
         ['Upload the file', `Open the ${a(links.plugins, 'plugins page in Claude')}, choose <b>Add</b>, then <b>Upload plugin</b>, and pick the file.`],
         ['Start a new chat', 'Type <b>/</b> and pick the skill from the list, then describe what you need in your own words.'],
       ],
@@ -271,7 +309,7 @@ export const content = {
     },
     use: {
       heading: 'What happens after you ask',
-      intro: 'It asks first, then works. It does not start until you approve the questions and the text.',
+      intro: 'The campaign skills ask first, and do not start until you approve the questions and the text. The video skill starts right away, and a long lecture takes a while.',
       chatLabel: 'Illustrative chat, translated from Arabic',
       you: 'You', claude: 'Claude',
       chat: [
@@ -281,7 +319,7 @@ export const content = {
         ['claude', 'Great. Here are the ten usual committees. Keep them all, or choose some?'],
       ],
       codeHeading: 'Running the form code',
-      codeIntro: 'The form skills give you a code file that you run in your own account. The shift planner skips these steps and gives you an Excel file directly.',
+      codeIntro: 'The form skills give you a code file that you run in your own account. The shift planner and the video skill skip these steps and give you the files directly.',
       steps: [
         'Download <b>form-code.txt</b> to a computer, open it, and copy everything in it.',
         `Open ${a(links.script, 'script.google.com')} and choose <b>New project</b>.`,
@@ -294,7 +332,7 @@ export const content = {
     faq: {
       heading: 'Common questions',
       list: [
-        ['Are they free?', 'Yes. Every skill is free and works on Claude’s free plan. The free plan has a usage limit, so Claude may ask you to wait during a long session.'],
+        ['Are they free?', 'Yes. Every skill is free and works on Claude’s free plan. The free plan has a usage limit, so Claude may ask you to wait during a long session, especially with a long video.'],
         ['Do I have to be a medical student?', 'No. The skills ask for your details and build on them, so they suit any college, team or event.'],
         ['Google asks for permission. What should I do?', 'The code runs inside your own account. It needs permission to create the form and the sheet, and to read any images you ask to include from Drive. You may see a warning that the app is not verified, because the code is new to your account. Approve it if the code came from your own chat with Claude, and never run code sent by someone you do not know.'],
         ['Where does the sign-up data go?', 'It stays in a sheet in your Google account, and none of it reaches me. If you upload that sheet to Claude to plan shifts, Claude processes it under your account’s privacy settings. Do not post it anywhere public.'],
